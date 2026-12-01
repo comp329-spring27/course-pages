@@ -1,5 +1,5 @@
 window.COURSE = {
-  "source_sha256": "c92c0753498c63b84d85d64560ae9e17828610cfea004211a37763826789bd34",
+  "source_sha256": "25e34fd8a898b0bdf64d23fe9dff713636fc88fb806742b3c7e3326ebb3e3ff1",
   "schedule": [
     {
       "week": "Week 0",

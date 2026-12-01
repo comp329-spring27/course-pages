@@ -121,9 +121,25 @@ if source != target:
 events = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//COMP 329//Spring 2027 Assignment Deadlines//EN', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH', 'X-WR-CALNAME:COMP 329 · Assignment deadlines', 'X-WR-TIMEZONE:America/Chicago']
 from zoneinfo import ZoneInfo
 stamp = datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%SZ')
-for a in assignments + [{'code': 'Project', 'title': 'Final project report', 'date': '2027-05-04'}]:
+def milestone_date(prefix):
+    """ISO date of a schedule event that starts with prefix: the day named in it, e.g. '(Tue, May 4)', else the Friday ending its week."""
+    week, event = next((w, e) for w in schedule for e in w['events'] if e.startswith(prefix))
+    named = re.search(r'\((?:\w{3}, )?(\w{3}) (\d+)\)', event)
+    if named:
+        month, day = named.groups()
+    else:
+        span = re.fullmatch(r'(\w{3}) \d+–(?:(\w{3}) )?(\d+)', week['dates'])
+        month, day = span.group(2) or span.group(1), span.group(3)
+    return datetime.strptime(f'{month} {day} 2027', '%b %d %Y').date().isoformat()
+# The final project's three deadlines come from the schedule, so they follow the syllabus.
+project = [
+    {'code': 'Project-proposal', 'title': 'Proposal', 'date': milestone_date('Project proposal due'), 'label': 'Project'},
+    {'code': 'Project-check-in', 'title': 'Progress check-in', 'date': milestone_date('Project check-in due'), 'label': 'Project'},
+    {'code': 'Project', 'title': 'Final project report', 'date': milestone_date('Project report due')},
+]
+for a in assignments + project:
     date = datetime.fromisoformat(a['date']).replace(hour=23, minute=59, tzinfo=ZoneInfo('America/Chicago')).astimezone(timezone.utc)
-    events.extend(['BEGIN:VEVENT', f'UID:comp329-s27-{a["code"].lower()}@course.local', f'DTSTAMP:{stamp}', 'DTSTART:' + date.strftime('%Y%m%dT%H%M%SZ'), 'DTEND:' + (date + timedelta(minutes=1)).strftime('%Y%m%dT%H%M%SZ'), f'SUMMARY:COMP 329 — {a["code"]}: {a["title"]} due', 'DESCRIPTION:Due at 11:59 p.m. America/Chicago. Based on the Spring 2027 syllabus. Check Canvas for updates.', 'END:VEVENT'])
+    events.extend(['BEGIN:VEVENT', f'UID:comp329-s27-{a["code"].lower()}@course.local', f'DTSTAMP:{stamp}', 'DTSTART:' + date.strftime('%Y%m%dT%H%M%SZ'), 'DTEND:' + (date + timedelta(minutes=1)).strftime('%Y%m%dT%H%M%SZ'), f'SUMMARY:COMP 329 — {a.get("label", a["code"])}: {a["title"]} due', 'DESCRIPTION:Due at 11:59 p.m. America/Chicago. Based on the Spring 2027 syllabus. Check Canvas for updates.', 'END:VEVENT'])
 events.append('END:VCALENDAR')
 # RFC 5545 content lines are folded at 75 UTF-8 octets.
 folded = []

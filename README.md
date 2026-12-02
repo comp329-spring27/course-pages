@@ -25,7 +25,7 @@ The reading list and glossary live on the readable syllabus page (`syllabus.html
 
 `scripts/prepare-content.py` extracts the schedule, assignments, readings, and glossary from the syllabus and writes `dist/data.js`. It also creates an assignment calendar with deadlines at 11:59 p.m. America/Chicago. It lists the six assignment deadlines and the final project report (its date comes from the schedule); exam dates and times remain TBA.
 
-Assignment slides (D1–T3 next to each handout link, and the optional UI under Resources) are copied the same way from `assignments/lecturer/slides/` (built with `make slides`) into `dist/assets/assignment-slides/`. Lecture slides for Weeks 5–14 (19 decks; Week 5 has one lecture) are copied by `scripts/prepare-content.py` from `assignments/lecturer/lectures/` (built with `make lectures`) into `dist/assets/slides/` and listed in `dist/data.js`; `check-site.py` requires all 19.
+Assignment slides (D1–T3 next to each handout link, and the optional UI under Resources) are copied the same way from `assignments/lecturer/slides/` (built with `make slides`) into `dist/assets/assignment-slides/`. Lecture slides for the course introduction (Week 1, Lecture 1) and Weeks 5–14 (20 decks; Week 5 has one lecture) are copied by `scripts/prepare-content.py` from `assignments/lecturer/lectures/` (built with `make lectures`) into `dist/assets/slides/` and listed in `dist/data.js`; `check-site.py` requires all 19.
 
 Assignment rows link to each handout in `comp329-spring27/student-assignments` on GitHub. The folder mapping is maintained in `scripts/prepare-content.py` so regeneration preserves these links. Links are included even while that repository is private.
 

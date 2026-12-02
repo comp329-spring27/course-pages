@@ -66,6 +66,7 @@ handouts = {code: f'{handout_root}/{folder}/README.md' for code, folder in hando
 # into dist/assets/slides/ and linked under the week whose topic they cover in the current schedule.
 # Decks with no matching topic are not published. Without the repository, the PDFs already in dist/ are used.
 slide_weeks = {
+    'w01_l1_course_introduction': ('Week 1', '1'),
     'w05_l1_processes_threads': ('Week 5', '1'),
     'w06_l1_networking': ('Week 6', '1'),
     'w06_l2_rpc_datacenter': ('Week 6', '2'),

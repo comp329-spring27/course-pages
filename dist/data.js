@@ -370,6 +370,9 @@ window.COURSE = {
     "T3": "https://github.com/comp329-spring27/student-assignments/blob/main/06_t3_scale_out/README.md"
   },
   "slides": {
+    "Week 1": {
+      "1": "assets/slides/w01_l1_course_introduction.pdf"
+    },
     "Week 5": {
       "1": "assets/slides/w05_l1_processes_threads.pdf"
     },

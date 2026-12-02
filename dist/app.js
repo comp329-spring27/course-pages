@@ -5,6 +5,12 @@ const course = window.COURSE;
 const dateLabel = date => new Date(`${date}T12:00:00`).toLocaleDateString('en-US', {month: 'short', day: 'numeric'});
 const withTag = text => escapeHTML(text).replace(/\s+(CONCEPT|BUILD|STRETCH)$/, (_, tag) => ` <span class="tag tag-${tag.toLowerCase().replace(' ', '-')}">${tag}</span>`);
 const bullets = items => `<ul>${items.map(item => `<li>${withTag(item)}</li>`).join('')}</ul>`;
+// A "a; b; c" list from the syllabus reads better as bullets: split it, capitalize each item.
+const listItems = text => text.replace(/\.\s*$/, '').split(/;\s+|\.\s+(?=[A-Z][a-z]+:\s)/).map(item => item.replace(/^and\s+/, '')).map(item => item.charAt(0).toUpperCase() + item.slice(1));
+const asList = (text, cls = '') => {
+  const items = listItems(text);
+  return items.length < 2 ? `<p${cls ? ` class="${cls}"` : ''}>${escapeHTML(text)}</p>` : `<ul${cls ? ` class="${cls}"` : ''}>${items.map(item => `<li>${escapeHTML(item)}</li>`).join('')}</ul>`;
+};
 
 // Schedule: one row per week; lecture details expand in place.
 const eventLabel = event => {
@@ -39,7 +45,7 @@ $('#schedule-rows').innerHTML = course.schedule.map(week => {
     `<span class="lectures"><span>${escapeHTML(title1)}${slidesLink(week.week, 1)}</span>${title2 ? `<span>${escapeHTML(title2)}${slidesLink(week.week, 2)}</span>` : ''}</span>` +
     `<span class="events">${week.events.map(eventLabel).join('')}</span>`;
   if (!notes1.length && !notes2.length) return `${divider}<div class="week block-${week.block}">${summary}<span></span></div>`;
-  const body = [[1, notes1], [2, notes2]].filter(([, notes]) => notes.length).map(([n, notes]) => `<div><h4>Lecture ${n}</h4>${notes.map(note => `<p class="topics">${escapeHTML(note)}</p>`).join('')}</div>`).join('');
+  const body = [[1, notes1], [2, notes2]].filter(([, notes]) => notes.length).map(([n, notes]) => `<div><h4>Lecture ${n}</h4>${notes.map(note => asList(note, 'topics')).join('')}</div>`).join('');
   return `${divider}<details class="week block-${week.block}"><summary>${summary}<span class="chevron" aria-hidden="true"></span></summary><div class="week-body">${body}</div></details>`;
 }).join('');
 
@@ -56,7 +62,7 @@ const assignmentSlides = code => course.assignment_slides[code]
   ? ` <a class="slides-link" href="${escapeHTML(course.assignment_slides[code])}" target="_blank" rel="noopener" aria-label="${escapeHTML(code)} slides (PDF)">[slides]</a>` : '';
 $('#assignment-list').innerHTML = course.assignments.map(a => `<details class="assignment ${a.thread}" id="assignment-${a.code}">
   <summary><span class="code">${a.code}</span><span class="assignment-main"><strong>${escapeHTML(a.title)}</strong><span>${summaries[a.code]}</span></span><span class="due">Due <time datetime="${a.date}">${dateLabel(a.date)}</time></span><span class="chevron" aria-hidden="true"></span></summary>
-  <div class="assignment-body"><p><b>What you build.</b> ${escapeHTML(a.build)}</p><p><b>Scaling study.</b> ${escapeHTML(a.study)}</p><p class="assignment-foot"><a href="${escapeHTML(course.handouts[a.code])}" target="_blank" rel="noopener noreferrer">Handout on GitHub <span aria-hidden="true">↗</span></a>${assignmentSlides(a.code)}</p></div>
+  <div class="assignment-body"><h4>What you build</h4>${asList(a.build)}<h4>Scaling study</h4>${asList(a.study)}<p class="assignment-foot"><a href="${escapeHTML(course.handouts[a.code])}" target="_blank" rel="noopener noreferrer">Handout on GitHub <span aria-hidden="true">↗</span></a>${assignmentSlides(a.code)}</p></div>
 </details>`).join('');
 
 // Course map: hovering, focusing, or tapping a stage card reveals why the stage exists (Why:) and what we will do in it (We will:), in the panel below the map.

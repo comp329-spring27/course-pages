@@ -156,6 +156,11 @@ details[open] > summary .chevron { transform: rotate(45deg); }
 .js-grading .policy-panel + .policy-panel { margin-top: 0; }
 .policy-panel h3 { margin: 0 0 8px; font-size: 18px; color: var(--accent); }
 .policy-panel p { font-size: 15px; line-height: 1.6; color: var(--muted); margin: 0; }
+.policy-panel ul { margin: 0; padding-left: 18px; display: grid; gap: 6px; }
+.policy-panel li { font-size: 15px; line-height: 1.5; color: var(--muted); }
+.policy-panel li::marker { color: var(--accent); }
+.policy-panel li b { color: var(--ink); font-weight: 600; }
+.policy-panel li:has(> a:only-child) { list-style: none; margin-left: -18px; margin-top: 4px; }
 
 /* Resources */
 .three-col { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px; }
@@ -228,3 +233,8 @@ footer { display: flex; justify-content: space-between; align-items: center; gap
   .section { padding-block: 24px; }
   .week, .assignment { break-inside: avoid; }
 }
+
+.week-body ul.topics, .assignment-body ul { margin: 0 0 10px; padding-left: 18px; display: grid; gap: 3px; }
+.week-body ul.topics li, .assignment-body li { font-size: 15px; line-height: 1.5; margin-bottom: 0; }
+.assignment-body h4 { margin: 12px 0 6px; font-size: 14px; letter-spacing: .02em; }
+.assignment-body h4:first-child { margin-top: 0; }

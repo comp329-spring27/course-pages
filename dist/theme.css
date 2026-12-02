@@ -24,6 +24,7 @@
   --focus: #5b78e0;
   --amber: #8a5514;
   --amber-soft: #fbf1e4;
+  --project: #6a4c9c;
   --sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
 }
 @media screen {
@@ -48,6 +49,7 @@
     --focus: #99acff;
     --amber: #e8b876;
     --amber-soft: #33281a;
+    --project: #c3b0ee;
   }
 }
 

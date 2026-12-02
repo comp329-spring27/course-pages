@@ -147,6 +147,9 @@ details[open] > summary .chevron { transform: rotate(45deg); }
 .grades-policies { margin-top: 24px; }
 .grade-link { all: unset; box-sizing: border-box; display: flex; justify-content: space-between; align-items: center; gap: 16px; width: 100%; padding: 10px 12px; font-size: 16px; color: var(--ink); cursor: pointer; border-radius: 6px; transition: background .15s; }
 .grade-link b { font-weight: 600; }
+.grade-link:has(.grade-bar) { flex-wrap: wrap; row-gap: 6px; }
+.grade-bar { flex-basis: 100%; height: 6px; border-radius: 3px; background: var(--line); position: relative; overflow: hidden; }
+.grade-bar::before { content: ''; position: absolute; inset: 0 auto 0 0; width: var(--pct); background: var(--bar); border-radius: 3px; }
 .grade-link:hover, .grade-link[aria-pressed="true"] { background: var(--surface-soft); }
 .grade-link[aria-pressed="true"] { box-shadow: inset 3px 0 0 var(--accent); font-weight: 500; }
 .grade-link:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }

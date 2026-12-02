@@ -11,7 +11,7 @@ const eventLabel = event => {
   let label = event.replace(/\s*\((?!Weeks )[^)]*\)/, '');
   const day = event.match(/\(((?:Mon|Tue|Wed|Thu|Fri)(?:, [A-Z][a-z]{2} \d+)?)/);
   if (day) label += ` (${day[1]})`;
-  const due = /\bdue\b|checkpoint|^midterm(?! review)|^final exam/i.test(event) && !/^nothing/i.test(event);
+  const due = /\bdue\b|checkpoint|^exam [12]\b(?! review)/i.test(event) && !/^nothing/i.test(event);
   return `<span class="event${due ? ' due' : ''}">${escapeHTML(label)}</span>`;
 };
 // Lectures with a slide deck link it; the PDFs are listed in data.js.

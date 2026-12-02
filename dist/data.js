@@ -1,5 +1,5 @@
 window.COURSE = {
-  "source_sha256": "cf39690d94d191e6121aa58f36f6f3f127e08ac70abe88c7c615f9924ed95634",
+  "source_sha256": "9f916a4ecee98b6be9ab0ddd6a69e10e5cdb9ea85d9e4ba827c9d05f8e00691a",
   "schedule": [
     {
       "week": "Week 0",
@@ -143,7 +143,7 @@ window.COURSE = {
       "events": [
         "D3 due",
         "T2 out (after Lecture 2)",
-        "Midterm review"
+        "Exam 1 review"
       ],
       "block": "training"
     },
@@ -161,7 +161,7 @@ window.COURSE = {
         "Benchmark NCCL collectives and check their results.  BUILD"
       ],
       "events": [
-        "Midterm (Weeks 1–7), evening TBA",
+        "Exam 1 (Weeks 1–7), evening TBA",
         "Final project guidelines out"
       ],
       "block": "training"
@@ -299,7 +299,7 @@ window.COURSE = {
       ],
       "lecture2": [],
       "events": [
-        "Final exam",
+        "Exam 2 (Weeks 8–14)",
         "Project report due (Tue, May 4)"
       ],
       "block": "shared"

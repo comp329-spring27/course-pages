@@ -58,7 +58,7 @@ calendar = (dist / 'assets/assignment-deadlines.ics').read_bytes().decode()
 assert all(len(line.encode()) <= 75 for line in calendar.split('\r\n'))
 calendar = calendar.replace('\r\n ', '')
 events = calendar.split('BEGIN:VEVENT\r\n')[1:]
-assert len(events) == 9  # six assignments, then the project proposal, check-in and report
+assert len(events) == 7  # six assignments, then the project report
 def due_time(event):
     return datetime.strptime(re.search(r'DTSTART:(\d+T\d+Z)', event).group(1), '%Y%m%dT%H%M%SZ').replace(tzinfo=ZoneInfo('UTC')).astimezone(ZoneInfo('America/Chicago'))
 for event in events[:6]:
@@ -67,8 +67,7 @@ for event in events[:6]:
     time = due_time(event)
     assert time.date().isoformat() == a['date']
     assert (time.hour, time.minute) == (23, 59)
-# The project's three deadlines must fall on the days the schedule names: the Friday ending the week for the
-# proposal and check-in, and the day in parentheses for the report.
+# The project report's deadline must fall on the day the schedule names in parentheses.
 def schedule_day(prefix):
     week, event = next((w, e) for w in data['schedule'] for e in w['events'] if e.startswith(prefix))
     named = re.search(r'\((?:\w{3}, )?(\w{3}) (\d+)\)', event)
@@ -78,12 +77,10 @@ def schedule_day(prefix):
         span = re.fullmatch(r'(\w{3}) \d+–(?:(\w{3}) )?(\d+)', week['dates'])
         month, day = span.group(2) or span.group(1), span.group(3)
     return datetime.strptime(f'{month} {day} 2027', '%b %d %Y').date()
-for event, prefix in zip(events[6:], ('Project proposal due', 'Project check-in due', 'Project report due')):
+for event, prefix in zip(events[6:], ('Project report due',)):
     time = due_time(event)
     assert time.date() == schedule_day(prefix), f'{prefix}: calendar and schedule disagree.'
     assert (time.hour, time.minute) == (23, 59)
-    if 'report' not in prefix:
-        assert time.weekday() == 4, f'{prefix}: expected a Friday.'
 
 class References(HTMLParser):
     def __init__(self):
@@ -116,4 +113,4 @@ for anchor in ('glossary', 'selected-readings'):
     assert f'syllabus.html#{anchor}' in refs.urls, f'Homepage no longer links to syllabus.html#{anchor}.'
 for name in ('theme.css', 'theme.js'):
     assert f'{name}?v=' + hashlib.sha256((dist / name).read_bytes()).hexdigest()[:12] in syllabus_html, f'Readable syllabus links a stale {name}; regenerate it.'
-print('PASS: source freshness, schedule/deadline agreement, nine calendar events, six student handouts, 19 lecture slide decks (Weeks 5-14), seven assignment slide decks, readable syllabus, homepage pipeline figure, asset stamps, and local links.')
+print('PASS: source freshness, schedule/deadline agreement, seven calendar events, six student handouts, 19 lecture slide decks (Weeks 5-14), seven assignment slide decks, readable syllabus, homepage pipeline figure, asset stamps, and local links.')

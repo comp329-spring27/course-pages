@@ -131,10 +131,8 @@ def milestone_date(prefix):
         span = re.fullmatch(r'(\w{3}) \d+–(?:(\w{3}) )?(\d+)', week['dates'])
         month, day = span.group(2) or span.group(1), span.group(3)
     return datetime.strptime(f'{month} {day} 2027', '%b %d %Y').date().isoformat()
-# The final project's three deadlines come from the schedule, so they follow the syllabus.
+# The final project's one deadline (the report) comes from the schedule, so it follows the syllabus.
 project = [
-    {'code': 'Project-proposal', 'title': 'Proposal', 'date': milestone_date('Project proposal due'), 'label': 'Project'},
-    {'code': 'Project-check-in', 'title': 'Progress check-in', 'date': milestone_date('Project check-in due'), 'label': 'Project'},
     {'code': 'Project', 'title': 'Final project report', 'date': milestone_date('Project report due')},
 ]
 for a in assignments + project:

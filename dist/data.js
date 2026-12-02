@@ -1,5 +1,5 @@
 window.COURSE = {
-  "source_sha256": "c3f8d3fa87091f645838b1ae25c317345378f5c401b8ea9211541355f2e13fb8",
+  "source_sha256": "cf5662177341c85ef56e8c2b6b6f9be8f072bf39605233df101f49732fa608ee",
   "schedule": [
     {
       "week": "Week 0",
@@ -230,8 +230,7 @@ window.COURSE = {
         "The 3D algorithm: trading memory for communication; tensor parallelism as a 1D/2D decomposition.  CONCEPT"
       ],
       "events": [
-        "T3 checkpoint",
-        "Project proposal due"
+        "T3 checkpoint"
       ],
       "block": "training"
     },
@@ -267,8 +266,7 @@ window.COURSE = {
         "Predict a kernel bottleneck with the roofline model.  BUILD"
       ],
       "events": [
-        "T1 checkpoint",
-        "Project check-in due"
+        "T1 checkpoint"
       ],
       "block": "training"
     },
@@ -302,8 +300,7 @@ window.COURSE = {
       "lecture2": [],
       "events": [
         "Final exam",
-        "Project report due (Tue, May 4)",
-        "Project presentations"
+        "Project report due (Tue, May 4)"
       ],
       "block": "shared"
     }

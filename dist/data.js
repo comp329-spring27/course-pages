@@ -1,5 +1,5 @@
 window.COURSE = {
-  "source_sha256": "cf5662177341c85ef56e8c2b6b6f9be8f072bf39605233df101f49732fa608ee",
+  "source_sha256": "65a82dfea0eb91e23578f034b8d71e90185ecde8cbb484f573279322bd281b0c",
   "schedule": [
     {
       "week": "Week 0",
@@ -19,12 +19,12 @@ window.COURSE = {
       "dates": "Jan 11–15",
       "note": [],
       "lecture1": [
-        "Relations and the relational model",
-        "Relations, attributes, domains, schemas, and keys; Wikipedia as articles, revisions, links, and categories.  CONCEPT"
+        "Course introduction (Yuke Wang)",
+        "From raw Wikipedia text to a trained model: the course pipeline (D1–D3 and T1–T3), the four modules, predict–build–measure, check-ins, and the final project.  CONCEPT"
       ],
       "lecture2": [
-        "Storing relations: rows versus columns",
-        "Row-oriented versus columnar storage; Parquet.  CONCEPT",
+        "Data at scale: relations and storage (Christopher Jermaine)",
+        "Introduction to the data module; relations, schemas, and keys; Wikipedia as articles, revisions, links, and categories; row-oriented versus columnar storage; Parquet.  CONCEPT",
         "Stream a Wikipedia dump into Parquet records.  BUILD"
       ],
       "events": [

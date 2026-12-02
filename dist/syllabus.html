@@ -5,7 +5,7 @@
 <link rel="stylesheet" href="syllabus.css?v=f53c60656450">
 <link rel="stylesheet" href="theme.css?v=c6d2e642d1c5">
 <script src="theme.js?v=db279466140b"></script>
-<meta name="source-sha256" content="9f916a4ecee98b6be9ab0ddd6a69e10e5cdb9ea85d9e4ba827c9d05f8e00691a">
+<meta name="source-sha256" content="62a499893268e1ecb165a135f8ea9009ebd607cad09a2f109a1bb6c66fe56ec1">
 </head><body class="syllabus-page"><header><a href="./"><img src="assets/course-mark.svg" alt="" width="40" height="40">COMP 329 · Course home</a><span>Spring 2027 syllabus</span><button type="button" class="theme-toggle" data-theme-toggle role="switch" aria-checked="false" aria-label="Dark mode"><span class="theme-toggle-track" aria-hidden="true"><span class="theme-toggle-knob"></span></span><span class="theme-toggle-label">Dark mode</span></button></header>
 <main><h1><strong>COMP 329: Systems for Artificial Intelligence</strong></h1>
 <p><em>Understand and build the systems behind scalable AI</em></p>
@@ -17,7 +17,7 @@
 <p>There are four modules: large-scale data processing (Weeks 1–4, Christopher Jermaine), then distributed and parallel computing (Weeks 5–8), distributed computing for tensors and ML (Weeks 9–11), and GPU hardware (Weeks 12–14), taught by Yuke Wang.</p>
 <h2 id="who-this-course-is-for">Who This Course Is For</h2>
 <p>This course is for juniors in AI, CS, math, or statistics who are stronger in math and ML than in systems programming.</p>
-<p><strong>Prerequisites</strong> (proposed; the current catalog lists COMP 215, 222, and 345): COMP 345 and one of CMOR 302, CMOR 303, MATH 221, MATH 354, or MATH 355. You should also know Python at the level of COMP 182.</p>
+<p><strong>Prerequisites</strong> (proposed): COMP 345 and one of CMOR 302, CMOR 303, MATH 221, MATH 354, or MATH 355. You should also know Python at the level of COMP 182. The current catalog lists COMP 215, 222, and 345.</p>
 <p>Not required: prior GPU programming, PyTorch, computer architecture, or cluster experience. These foundations are taught in the course.</p>
 <p>Before class starts: a four-hour self-paced primer on Python, NumPy, the terminal, and git, with a short math and ML self-check.</p>
 <h2 id="learning-objectives">Learning Objectives</h2>
@@ -25,14 +25,20 @@
 <ul>
 <li>Model data as relations and query it with relational algebra, relational calculus, and SQL.</li>
 <li>Clean, deduplicate, tokenize, and shard a large text corpus in parallel with Spark, respecting licensing and privacy.</li>
-<li>Explain processes, threads, and network costs; write message-passing and collective programs; model communication cost.</li>
-<li>Compare data, tensor, and pipeline parallelism and state sharding; analyze distributed matrix multiplication; design a 3D layout under a memory budget.</li>
-<li>Explain GPU execution, the memory hierarchy, and number formats; write a Triton kernel and analyze it with the roofline model.</li>
+<li>Explain processes, threads, and network costs. Write message-passing and collective programs and model their communication cost.</li>
+<li>Compare data, tensor, and pipeline parallelism and state sharding. Analyze distributed matrix multiplication and design a 3D layout under a memory budget.</li>
+<li>Explain GPU execution, the memory hierarchy, and number formats. Write a Triton kernel and analyze it with the roofline model.</li>
 <li>Explain where time goes when PyTorch runs a model (kernel launches, operator dispatch, and graph compilation) and compare eager and compiled execution.</li>
 <li>Predict, measure, and explain memory, throughput, scaling efficiency, and energy, using traces to justify a systems change.</li>
 </ul>
 <h2 id="the-system-you-will-study-and-build"><strong>The System You Will Study and Build</strong></h2>
-<p>Six assignments build one pipeline, from a raw Wikipedia dump to a trained model. The diagram shows the stages in order and how data flows between them; the pipeline section of the course website shows what each stage reads and writes, with formats, shapes, and real examples. Staff provide the model, autograd, optimizer, and reference programs; you build selected components, test them, and explain their performance.</p>
+<p>Six assignments build one pipeline, from a raw Wikipedia dump to a trained model.</p>
+<ul>
+<li><strong>The diagram</strong> shows the stages in order and how data flows between them.</li>
+<li><strong>The course website’s pipeline section</strong> shows what each stage reads and writes, with formats, shapes, and real examples.</li>
+<li><strong>Staff provide</strong> the model, autograd, optimizer, and reference programs.</li>
+<li><strong>You build</strong> selected components, test them, and explain their performance.</li>
+</ul>
 <p><img class="figure" src="assets/syllabus-pipeline.png?v=6a139a337792" alt="The course pipeline. A Wikipedia dump flows through D1 Collect (due Week 3), D2 Process (Week 5) and D3 Build dataset (Week 7) into token shards, the training data. T3 Parallel training (Week 12) and T1 GPU kernel (Week 14) read the shards; T2 Distributed (Week 10) provides the collectives T3 uses."></p>
 <p>D3&#x27;s shards follow a written dataset contract, which T1 and T3 read. T2 uses synthetic tensors to isolate communication. If one of your earlier stages is incomplete, start the next from the staff reference output.</p>
 <h2 id="how-the-course-works">How the Course Works</h2>
@@ -40,7 +46,7 @@
 <ul>
 <li><strong>Two lectures</strong> each week, except during university closures. Each lecture comes with a runnable notebook.</li>
 <li><strong>One TA session:</strong> hands-on help with tools, starter code, and math.</li>
-<li><strong>One in-class check-in:</strong> three or four short quiz questions on the week’s lectures, on paper, at one lecture each week of Weeks 1–14 (14 in all). Each counts for 1.25% of the course grade. Your two lowest check-in scores are dropped automatically, including any you miss, so your best 12 count (12 × 1.25% = 15%). A missed check-in scores zero before the drop; you do not need to ask or give a reason.</li>
+<li><strong>One in-class check-in:</strong> three or four short quiz questions on the week’s lectures, on paper, at one lecture each week of Weeks 1–14 (14 in all). How they count is under Assessment.</li>
 <li><strong>Office hours</strong> with instructors and TAs.</li>
 </ul>
 <h3>Each assignment: predict, build, measure</h3>
@@ -50,26 +56,61 @@
 <li>Measure at scale and explain any gap from your prediction, using traces to test your explanation.</li>
 </ul>
 <h3>Reading the schedule</h3>
-<p>Each lecture in the schedule lists its topics. BUILD marks what you implement; STRETCH is optional.</p>
+<p>Each lecture in the schedule lists its topics. BUILD marks what you implement, and STRETCH marks optional work.</p>
 <h2 id="software-and-computing">Software and Computing</h2>
 <ul>
-<li><strong>Tools.</strong> Python, PySpark, and Parquet for data; mpi4py, torch.distributed (NCCL), PyTorch, and Triton for training systems. Required code is Python and Triton.</li>
+<li><strong>Tools.</strong> For data: Python, PySpark, and Parquet. For training systems: mpi4py, torch.distributed (NCCL), PyTorch, and Triton. Required code is Python and Triton.</li>
 <li><strong>Provided.</strong> Tested package versions, a job launcher, the model and optimizer, reference implementations, and bounded CPU and GPU configurations.</li>
-<li><strong>Scope.</strong> You write selected kernels, communication logic, and experiments, not a whole framework. Full 3D training is optional; its layout and cost analysis are required.</li>
+<li><strong>Scope.</strong> You write selected kernels, communication logic, and experiments, not a whole framework. Full 3D training is optional, but its layout and cost analysis are required.</li>
 <li><strong>Compute.</strong> Every graded run fits a guaranteed per-student allocation. Bigger runs are optional. If the cluster goes down near a deadline, the deadline moves.</li>
 </ul>
 <h2 id="assessment">Assessment</h2>
 <div class="table-scroll" tabindex="0" role="region" aria-label="Syllabus table"><table><tr><td><p><strong>Component</strong></p></td><td><p><strong>Weight</strong></p></td></tr><tr><td><p>Weekly in-class check-ins (best 12 of 14 × 1.25%)</p></td><td><p>15%</p></td></tr><tr><td><p>Assignments (6 × 5%)</p></td><td><p>30%</p></td></tr><tr><td><p>Exam 1 (Weeks 1–7)</p></td><td><p>15%</p></td></tr><tr><td><p>Exam 2 (Weeks 8–14)</p></td><td><p>15%</p></td></tr><tr><td><p>Final project (individual)</p></td><td><p>25%</p></td></tr><tr><td><p><strong>Total</strong></p></td><td><p><strong>100%</strong></p></td></tr></table></div>
+<h3>Weekly check-ins (15%)</h3>
+<ul>
+<li><strong>Weight:</strong> each check-in counts for 1.25% of the course grade.</li>
+<li><strong>Drops:</strong> your two lowest scores are dropped automatically, including any you miss, so your best 12 count (12 × 1.25% = 15%).</li>
+<li><strong>Missed check-ins</strong> score zero before the drop. You do not need to ask or give a reason.</li>
+</ul>
 <h3>Assignments (30%)</h3>
-<p>The table lists the assignments in due order: D1 → D2 → D3 → T2 → T3 → T1. The checkpoint counts for 20% and the final for 80%. Final work is graded on correctness (~50%), performance (~20%), and analysis (~30%). Analysis connects a measured bottleneck to a mechanism and tests a proposed change. Only correct code earns performance credit; a sound scaling-limit explanation can earn full analysis credit.</p>
+<p>The table lists the assignments in due order: D1 → D2 → D3 → T2 → T3 → T1.</p>
+<ul>
+<li><strong>Points:</strong> the checkpoint counts for 20% and the final submission for 80%.</li>
+<li><strong>Final submission:</strong> graded on correctness (~50%), performance (~20%), and analysis (~30%).</li>
+<li><strong>Performance credit</strong> requires correct code.</li>
+<li><strong>Analysis</strong> connects a measured bottleneck to a mechanism and tests a proposed change. A sound scaling-limit explanation can earn full analysis credit.</li>
+</ul>
 <div class="table-scroll" tabindex="0" role="region" aria-label="Syllabus table"><table><tr><td><p><strong>Assignment</strong></p></td><td><p><strong>Due</strong></p></td><td><p><strong>What you build</strong></p></td><td><p><strong>Scaling study</strong></p></td></tr><tr><td><p><strong>D1 Collect</strong></p></td><td><p>Week 3</p></td><td><p>Stream-parse a Wikipedia dump into Parquet; an approved library strips wikitext markup.</p></td><td><p><em>Throughput vs. worker count; find the bottleneck; estimate full-dump time and cost.</em></p></td></tr><tr><td><p><strong>D2 Process</strong></p></td><td><p>Week 5 (Wed, before recess)</p></td><td><p>Normalize the corpus and compute statistics with Spark DataFrames and SQL; tests compare your output with a single-machine run.</p></td><td><p><em>Strong and weak scaling; effect of partition count.</em></p></td></tr><tr><td><p><strong>D3 Build the dataset</strong></p></td><td><p>Week 7</p></td><td><p>Deduplicate with MinHash and LSH, first locally (the checkpoint) and then in Spark; train a BPE tokenizer with the provided trainer; and write shards that pass the contract checker. Stretch: write BPE training yourself.</p></td><td><p><em>Dedup cost vs. corpus size; LSH accuracy vs. time; tokens per second.</em></p></td></tr><tr><td><p><strong>T2 Distributed programming</strong></p></td><td><p>Week 10</p></td><td><p>Write a CPU ring all-reduce with mpi4py point-to-point messages and a torch.distributed/NCCL benchmark, including a guided two-server run. Checkpoint: correct collectives on small tensors.</p></td><td><p><em>Vary message size, rank count, and topology; fit latency and bandwidth and compare predictions with measurements.</em></p></td></tr><tr><td><p><strong>T3 Parallel training systems</strong></p></td><td><p>Week 12</p></td><td><p>Implement data-parallel gradient averaging, check one update against a single-process reference and PyTorch DDP, and train on D3 data. Guided tensor- and pipeline-parallel exercises; analyze a 3D layout with a supplied simulator. Checkpoint: correct DP update and layout tests.</p></td><td><p><em>Compare replicated and sharded state, communication volume, and pipeline bubbles; justify a layout under a fixed GPU and memory budget.</em></p></td></tr><tr><td><p><strong>T1 GPU and framework execution</strong></p></td><td><p>Week 14</p></td><td><p>Write a Triton reduction or fused elementwise kernel, check it against PyTorch, and use it in the forward pass of a supplied model on your D3 data; compare eager, kernel, and compiled execution. Checkpoint: correct kernel and timing harness.</p></td><td><p><em>Predict memory traffic and arithmetic intensity; separate compile, launch, and steady-state costs; explain the bottleneck with a trace.</em></p></td></tr></table></div>
 <h3>Exams (30%)</h3>
-<p>Exam 1, in Week 8, covers Weeks 1–7: data processing and the first weeks of distributed computing. Exam 2, in the final examination period, is not cumulative: it covers Weeks 8–14 (distributed computing, distributed computing for tensors and ML, and GPU hardware). Both test reasoning, not memorization. Practice exams are provided, and you may bring one page of notes.</p>
+<ul>
+<li><strong>Exam 1</strong> (Week 8) covers Weeks 1–7: data processing and the first weeks of distributed computing.</li>
+<li><strong>Exam 2</strong> (final examination period) covers Weeks 8–14 and is not cumulative: distributed computing, distributed computing for tensors and ML, and GPU hardware.</li>
+<li><strong>Both</strong> test reasoning, not memorization.</li>
+<li><strong>Preparation:</strong> practice exams are provided, and you may bring one page of notes.</li>
+</ul>
 <h3>Final project (25%)</h3>
-<p>An individual project on the whole course pipeline. Make every stage, D1 → D2 → D3 → T1 → T2 → T3, run end to end on your own code; then test the pipeline across different settings (at least three, from both halves of the course, such as data size, Spark workers and partitions, deduplication and tokenizer settings, CPU versus GPU, kernel modes, and the number of ranks) and benchmark it: predict first, measure with warmup and repeats, find the bottleneck stage, and explain how it moves. Guidelines come out in Week 8. The only deliverable is a two-page technical report in the ACM SIGPLAN proceedings format, using the <a href="https://www.overleaf.com/latex/templates/association-for-computing-machinery-acm-sigplan-proceedings-template/rfvsrhgmghtc">ACM SIGPLAN Overleaf template</a>, due Tue, May 4, with your code, run folders, raw measurements and a script that reruns the main results. There is no proposal, progress check-in or presentation.</p>
-<p>The report is the whole project grade: the pipeline works end to end (25%), testing across settings (25%), benchmarking and analysis (30%), reproducibility (10%), and writing and format (10%). References do not count toward the two pages.</p>
+<p>An individual project on the whole course pipeline. Guidelines come out in Week 8.</p>
+<ul>
+<li><strong>Make it work:</strong> run every stage, D1 → D2 → D3 → T1 → T2 → T3, end to end on your own code.</li>
+<li><strong>Test it</strong> across at least three settings, from both halves of the course, such as data size, Spark workers and partitions, deduplication and tokenizer settings, CPU versus GPU, kernel modes, and the number of ranks.</li>
+<li><strong>Benchmark it:</strong> predict first, measure with warmup and repeats, find the bottleneck stage, and explain how it moves.</li>
+<li><strong>Deliverable:</strong> a two-page technical report in the ACM SIGPLAN proceedings format, using the <a href="https://www.overleaf.com/latex/templates/association-for-computing-machinery-acm-sigplan-proceedings-template/rfvsrhgmghtc">ACM SIGPLAN Overleaf template</a>, due Tue, May 4, with your code, run folders, raw measurements, and a script that reruns the main results.</li>
+<li><strong>Not required:</strong> a proposal, progress check-in, or presentation.</li>
+</ul>
+<p>The report is the whole project grade:</p>
+<ul>
+<li><strong>Pipeline works end to end:</strong> 25%</li>
+<li><strong>Testing across settings:</strong> 25%</li>
+<li><strong>Benchmarking and analysis:</strong> 30%</li>
+<li><strong>Reproducibility:</strong> 10%</li>
+<li><strong>Writing and format:</strong> 10%. References do not count toward the two pages.</li>
+</ul>
 <h2 id="course-schedule">Course Schedule</h2>
-<p>Yuke Wang gives the course introduction (Week 1, Lecture 1); Christopher Jermaine teaches the rest of Weeks 1–4; Yuke Wang teaches Weeks 5–14. Work is due Fridays at 11:59 p.m. Central Time unless noted. No assignment is due in the week of Exam 1 (Week 8).</p>
+<ul>
+<li><strong>Instructors:</strong> Yuke Wang gives the course introduction (Week 1, Lecture 1), Christopher Jermaine teaches the rest of Weeks 1–4, and Yuke Wang teaches Weeks 5–14.</li>
+<li><strong>Deadlines:</strong> work is due Fridays at 11:59 p.m. Central Time unless noted.</li>
+<li><strong>Week 8:</strong> no assignment is due (Exam 1 week).</li>
+</ul>
 <div class="table-scroll" tabindex="0" role="region" aria-label="Syllabus table"><table><tr><td><p><strong>Week</strong></p></td><td><p><strong>Lecture 1</strong></p></td><td><p><strong>Lecture 2</strong></p></td><td><p><strong>Due and released</strong></p></td></tr><tr><td><p><strong>Week 0</strong></p>
 <p>Before Jan 11</p></td><td colspan="2"><p><strong>Getting ready: self-paced primer and self-check; activate your cluster account.</strong></p></td><td><p>Primer (ungraded)</p></td></tr><tr><td><p><strong>Week 1</strong></p>
 <p>Jan 11–15</p></td><td><p><strong>Course introduction (Yuke Wang)</strong></p>
@@ -146,17 +187,37 @@
 <li><strong>Stuck on tools?</strong> Come to the TA session or office hours.</li>
 <li><strong>Need time?</strong> Use slip days.</li>
 <li><strong>New term?</strong> See the glossary.</li>
-<li>Extra help: Mining of Massive Datasets, Chapter 3, for MinHash and LSH; the PyTorch and NCCL documentation listed below for framework and distributed execution.</li>
+<li><strong>Extra help on MinHash and LSH:</strong> Mining of Massive Datasets, Chapter 3.</li>
+<li><strong>Extra help on framework and distributed execution:</strong> the PyTorch and NCCL documentation listed below.</li>
 </ul>
 <h2 id="course-policies">Course Policies</h2>
 <h3>Late work</h3>
-<p>You have five slip days per semester, with at most two per submission. Slip days do not apply to the final project report. Reference outputs come out 48 hours after each deadline, and no submissions are accepted after that. Accommodations and outages are handled separately.</p>
+<ul>
+<li><strong>Slip days:</strong> five per semester, at most two per submission.</li>
+<li><strong>Final project report:</strong> slip days do not apply.</li>
+<li><strong>Cutoff:</strong> reference outputs come out 48 hours after each deadline, and no submissions are accepted after that.</li>
+<li><strong>Accommodations and outages</strong> are handled separately.</li>
+</ul>
 <h3>Collaboration</h3>
-<p>Discuss ideas freely. Write your own code and analysis. Provided code and reference outputs may be used. Don’t share or view others’ code. Every assignment, including T3, and the final project is individual.</p>
+<ul>
+<li><strong>Discuss</strong> ideas freely, but write your own code and analysis.</li>
+<li><strong>Allowed:</strong> provided code and reference outputs.</li>
+<li><strong>Not allowed:</strong> sharing or viewing others’ code.</li>
+<li><strong>Individual:</strong> every assignment, including T3, and the final project.</li>
+</ul>
 <h3>AI tools</h3>
-<p>You may use AI to explain concepts, read documentation, and debug. You may not use it to write the parts each handout lists as yours, such as Spark jobs in D2/D3, the kernel and measurement code in T1, collective logic in T2, or gradient synchronization in T3. Cite any AI use, including your prompts.</p>
+<ul>
+<li><strong>Allowed:</strong> using AI to explain concepts, read documentation, and debug.</li>
+<li><strong>Not allowed:</strong> using it to write the parts each handout lists as yours, such as Spark jobs in D2/D3, the kernel and measurement code in T1, collective logic in T2, or gradient synchronization in T3.</li>
+<li><strong>Cite</strong> any AI use, including your prompts.</li>
+</ul>
 <h3>Solution presentations</h3>
-<p>After each assignment’s deadline, TAs pick a random sample of students, and the sampled student IDs are announced on Canvas. Each sampled student has a short Zoom session hosted by a TA (about ten minutes): give a detailed walkthrough of your submitted implementation and answer questions about it. The session adds no points, but that assignment’s score is adjusted based on how well you present: a clear, correct walkthrough keeps your score, and a weak one lowers it, by as much as the whole assignment if you cannot explain your own code.</p>
+<ul>
+<li><strong>Sampling:</strong> after each assignment’s deadline, TAs pick a random sample of students and announce the sampled student IDs on Canvas.</li>
+<li><strong>Session:</strong> each sampled student has a short Zoom session hosted by a TA (about ten minutes) to walk through their submitted implementation in detail and answer questions about it.</li>
+<li><strong>Score:</strong> the session adds no points, but that assignment’s score is adjusted based on how well you present.</li>
+<li><strong>Outcome:</strong> a clear, correct walkthrough keeps your score. A weak one lowers it, by as much as the whole assignment if you cannot explain your own code.</li>
+</ul>
 <h3>Shared resources</h3>
 <p>Test at small scale first, and release resources when you finish. Idle jobs count against your allocation.</p>
 <h3>Honor Code</h3>

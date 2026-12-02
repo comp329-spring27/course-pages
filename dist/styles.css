@@ -145,6 +145,16 @@ details[open] > summary .chevron { transform: rotate(45deg); }
 .grades div { display: flex; justify-content: space-between; gap: 16px; padding: 9px 0; border-bottom: 1px solid var(--line); font-size: 16px; }
 .grades div:first-child { border-top: 1px solid var(--line); }
 .grades dd { margin: 0; font-weight: 600; }
+.grades div { position: relative; padding-inline: 10px; margin-inline: -10px; border-radius: 6px; transition: background .15s; }
+.grades div:has(.grade-link:hover), .grades div.is-active { background: var(--surface-soft); }
+.grades div.is-active { box-shadow: inset 3px 0 0 var(--accent); }
+.grade-link { all: unset; cursor: pointer; flex: 1; }
+.grade-link::after { content: ''; position: absolute; inset: 0; border-radius: 6px; }
+.grade-link:focus-visible { outline: none; }
+.grade-link:focus-visible::after { outline: 3px solid var(--focus); outline-offset: 2px; }
+.grades dd { position: relative; pointer-events: none; }
+.grade-policy[open] > summary { color: var(--accent); }
+.grade-policy { scroll-margin-top: 120px; }
 .policies details { border-bottom: 1px solid var(--line); }
 .policies details:first-child { border-top: 1px solid var(--line); }
 .policies summary { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 11px 0; font-size: 16px; font-weight: 500; list-style: none; cursor: pointer; }

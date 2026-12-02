@@ -124,3 +124,28 @@ detailBody.addEventListener('click', event => {
   if (link) { event.preventDefault(); pinned = null; openAssignment(link.hash.replace('#assignment-', '')); }
 });
 document.addEventListener('click', event => { if (pinned && !overview.contains(event.target)) { pinned = null; clearDetail(); } });
+
+// Grading: each grade component opens its explanation in the policies column.
+const gradeLinks = [...document.querySelectorAll('.grade-link')];
+const policyPanels = [...document.querySelectorAll('.policies details')];
+const markGrade = id => gradeLinks.forEach(link => {
+  const on = link.dataset.policy === id;
+  link.setAttribute('aria-expanded', String(on));
+  link.closest('div').classList.toggle('is-active', on);
+});
+const showPolicy = (id, scroll) => {
+  policyPanels.forEach(panel => { panel.open = panel.id === id; });
+  markGrade(id);
+  const panel = document.getElementById(id);
+  if (scroll && window.matchMedia('(max-width: 900px)').matches) panel.scrollIntoView({behavior: 'smooth', block: 'start'});
+};
+gradeLinks.forEach(link => {
+  link.addEventListener('click', () => showPolicy(link.dataset.policy, true));
+  link.addEventListener('pointerenter', event => { if (event.pointerType === 'mouse') showPolicy(link.dataset.policy, false); });
+});
+policyPanels.forEach(panel => panel.addEventListener('toggle', () => {
+  if (panel.open) {
+    policyPanels.forEach(other => { if (other !== panel) other.open = false; });
+    markGrade(panel.id);
+  } else if (!policyPanels.some(other => other.open)) markGrade(null);
+}));

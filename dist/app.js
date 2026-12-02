@@ -125,27 +125,18 @@ detailBody.addEventListener('click', event => {
 });
 document.addEventListener('click', event => { if (pinned && !overview.contains(event.target)) { pinned = null; clearDetail(); } });
 
-// Grading: each grade component opens its explanation in the policies column.
-const gradeLinks = [...document.querySelectorAll('.grade-link')];
-const policyPanels = [...document.querySelectorAll('.policies details')];
-const markGrade = id => gradeLinks.forEach(link => {
-  const on = link.dataset.policy === id;
-  link.setAttribute('aria-expanded', String(on));
-  link.closest('div').classList.toggle('is-active', on);
-});
+// Grading: pick a grade component or policy on the left; its explanation shows on the right.
+const grading = $('.grading');
+const gradeLinks = [...grading.querySelectorAll('.grade-link')];
+const policyPanels = [...grading.querySelectorAll('.policy-panel')];
+grading.classList.add('js-grading');
 const showPolicy = (id, scroll) => {
-  policyPanels.forEach(panel => { panel.open = panel.id === id; });
-  markGrade(id);
-  const panel = document.getElementById(id);
-  if (scroll && window.matchMedia('(max-width: 900px)').matches) panel.scrollIntoView({behavior: 'smooth', block: 'start'});
+  policyPanels.forEach(panel => { panel.hidden = panel.id !== id; });
+  gradeLinks.forEach(link => link.setAttribute('aria-pressed', String(link.dataset.policy === id)));
+  if (scroll && window.matchMedia('(max-width: 900px)').matches) $('.policy-detail').scrollIntoView({behavior: 'smooth', block: 'start'});
 };
 gradeLinks.forEach(link => {
   link.addEventListener('click', () => showPolicy(link.dataset.policy, true));
   link.addEventListener('pointerenter', event => { if (event.pointerType === 'mouse') showPolicy(link.dataset.policy, false); });
 });
-policyPanels.forEach(panel => panel.addEventListener('toggle', () => {
-  if (panel.open) {
-    policyPanels.forEach(other => { if (other !== panel) other.open = false; });
-    markGrade(panel.id);
-  } else if (!policyPanels.some(other => other.open)) markGrade(null);
-}));
+showPolicy(gradeLinks[0].dataset.policy, false);

@@ -141,27 +141,21 @@ details[open] > summary .chevron { transform: rotate(45deg); }
 /* Grading and policies */
 .grading, .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; }
 .grading { grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); }
-.grades { margin: 0; }
-.grades div { display: flex; justify-content: space-between; gap: 16px; padding: 9px 0; border-bottom: 1px solid var(--line); font-size: 16px; }
-.grades div:first-child { border-top: 1px solid var(--line); }
-.grades dd { margin: 0; font-weight: 600; }
-.grades div { position: relative; padding-inline: 10px; margin-inline: -10px; border-radius: 6px; transition: background .15s; }
-.grades div:has(.grade-link:hover), .grades div.is-active { background: var(--surface-soft); }
-.grades div.is-active { box-shadow: inset 3px 0 0 var(--accent); }
-.grade-link { all: unset; cursor: pointer; flex: 1; }
-.grade-link::after { content: ''; position: absolute; inset: 0; border-radius: 6px; }
-.grade-link:focus-visible { outline: none; }
-.grade-link:focus-visible::after { outline: 3px solid var(--focus); outline-offset: 2px; }
-.grades dd { position: relative; pointer-events: none; }
-.grade-policy[open] > summary { color: var(--accent); }
-.grade-policy { scroll-margin-top: 120px; }
-.policies details { border-bottom: 1px solid var(--line); }
-.policies details:first-child { border-top: 1px solid var(--line); }
-.policies summary { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 11px 0; font-size: 16px; font-weight: 500; list-style: none; cursor: pointer; }
-.policies summary::-webkit-details-marker { display: none; }
-.policies summary::after { content: '+'; color: var(--muted); font-size: 22px; line-height: 1; transition: transform .2s; }
-.policies details[open] summary::after { transform: rotate(45deg); }
-.policies p { font-size: 15px; line-height: 1.55; color: var(--muted); margin: 0 0 14px; }
+.grades { list-style: none; margin: 0; padding: 0; }
+.grades li { border-bottom: 1px solid var(--line); }
+.grades li:first-child { border-top: 1px solid var(--line); }
+.grades-policies { margin-top: 24px; }
+.grade-link { all: unset; box-sizing: border-box; display: flex; justify-content: space-between; align-items: center; gap: 16px; width: 100%; padding: 10px 12px; font-size: 16px; color: var(--ink); cursor: pointer; border-radius: 6px; transition: background .15s; }
+.grade-link b { font-weight: 600; }
+.grade-link:hover, .grade-link[aria-pressed="true"] { background: var(--surface-soft); }
+.grade-link[aria-pressed="true"] { box-shadow: inset 3px 0 0 var(--accent); font-weight: 500; }
+.grade-link:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.policy-detail { align-self: start; position: sticky; top: 96px; scroll-margin-top: 110px; }
+.policy-panel { padding: 18px 22px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface-soft); }
+.policy-panel + .policy-panel { margin-top: 12px; }
+.js-grading .policy-panel + .policy-panel { margin-top: 0; }
+.policy-panel h3 { margin: 0 0 8px; font-size: 18px; color: var(--accent); }
+.policy-panel p { font-size: 15px; line-height: 1.6; color: var(--muted); margin: 0; }
 
 /* Resources */
 .three-col { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px; }
@@ -184,6 +178,7 @@ footer { display: flex; justify-content: space-between; align-items: center; gap
   .hero { grid-template-columns: 1fr; gap: 32px; padding-block: 36px; }
   .overview { max-width: 600px; }
   .grading, .two-col { grid-template-columns: 1fr; gap: 32px; }
+  .policy-detail { position: static; }
   .three-col { grid-template-columns: 1fr; gap: 28px; }
   .schedule-head { display: none; }
   .schedule { border-top: 1px solid var(--line); }
@@ -225,7 +220,7 @@ footer { display: flex; justify-content: space-between; align-items: center; gap
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .chevron, .policies summary::after, .stage-detail-hint, .stage-detail-body, .stages li { transition: none; }
+  .chevron, .stage-detail-hint, .stage-detail-body, .stages li { transition: none; }
 }
 @media print {
   .site-header, .skip-link, .action, footer a { display: none; }
